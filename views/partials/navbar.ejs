@@ -1,0 +1,146 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Logo -->
+    <a href="/recipes" class="nav-logo">
+      <span class="logo-icon">🍳</span>
+      <span class="logo-text">Recipe Haven</span>
+    </a>
+
+    <!-- Menu -->
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="/recipes" class="nav-link">All Recipes</a>
+      </li>
+      <li class="nav-item">
+        <a href="/recipes/my-recipes" class="nav-link">My Recipes</a>
+      </li>
+      <li class="nav-item">
+        <a href="/recipes/new" class="nav-link">Create Recipe</a>
+      </li>
+
+      <% if (user) { %>
+        <li class="nav-item user-info">
+          <span class="username">👤 <%= user.username %></span>
+          <% if (user.role === 'admin') { %>
+            <span class="badge-admin">Admin</span>
+          <% } %>
+        </li>
+        <li class="nav-item">
+          <a href="/logout" class="nav-link btn-logout">Sign Out</a>
+        </li>
+      <% } else { %>
+        <li class="nav-item">
+          <a href="/login" class="nav-link">Sign In</a>
+        </li>
+        <li class="nav-item">
+          <a href="/register" class="nav-link btn-signup">Join Now</a>
+        </li>
+      <% } %>
+    </ul>
+  </div>
+</nav>
+
+<!-- 💅 Navbar Styling -->
+<style>
+  .navbar {
+    background: rgba(255, 245, 235, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid #ffd6a5;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ff7043;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-logo:hover {
+    transform: scale(1.05);
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    color: #333;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #ff7043;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: #444;
+  }
+
+  .badge-admin {
+    background: #ff9800;
+    color: white;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+  }
+
+  .btn-logout,
+  .btn-signup {
+    background: #ff7043;
+    color: #fff !important;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+  }
+
+  .btn-logout:hover,
+  .btn-signup:hover {
+    background: #e64a19;
+  }
+
+  /* 📱 Responsive Navbar */
+  @media (max-width: 768px) {
+    .nav-container {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nav-menu {
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .nav-logo {
+      margin-bottom: 0.8rem;
+    }
+  }
+</style>

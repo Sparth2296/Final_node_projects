@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar', { user: user }) %>
+
+<div class="container">
+  <div class="form-container">
+    <h1>🍳 Add a New Recipe</h1>
+    <p>Let’s bring your delicious creation to life!</p>
+
+    <% if (error) { %>
+      <div class="error-message">
+        <p>⚠️ <%= error %></p>
+      </div>
+    <% } %>
+
+    <form action="/recipes" method="POST" class="recipe-form">
+      <div class="form-group">
+        <label for="title">Recipe Name *</label>
+        <input type="text" id="title" name="title" required placeholder="e.g., Creamy Alfredo Pasta">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Short Description *</label>
+        <textarea id="description" name="description" required rows="3" placeholder="Tell us what makes this recipe special"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Beverages">Beverages</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cookingTime">Cooking Time (mins) *</label>
+          <input type="number" id="cookingTime" name="cookingTime" required min="1" placeholder="e.g., 25">
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty">Difficulty Level *</label>
+          <select id="difficulty" name="difficulty" required>
+            <option value="">Select Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ingredients">Ingredients * (comma-separated)</label>
+        <textarea id="ingredients" name="ingredients" required rows="4" placeholder="e.g., 200g pasta, 1 cup cream, 2 tbsp butter, salt to taste"></textarea>
+        <small>Tip: Separate each ingredient with a comma</small>
+      </div>
+
+      <div class="form-group">
+        <label for="instructions">Cooking Instructions *</label>
+        <textarea id="instructions" name="instructions" required rows="6" placeholder="Write the step-by-step method to prepare your dish"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Recipe</button>
+        <a href="/recipes" class="btn btn-secondary">Back to Recipes</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

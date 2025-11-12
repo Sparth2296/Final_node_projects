@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>👋 Welcome Back!</h1>
+      <p>Log in to keep sharing and exploring tasty recipes 🍴</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="error-message">
+        <p><%= error %></p>
+      </div>
+    <% } %>
+
+    <form action="/login" method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="email">📧 Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required 
+          placeholder="Enter your email address"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">🔒 Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          required 
+          placeholder="Enter your password"
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>New to Recipe Haven? <a href="/register">Create an account</a></p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
